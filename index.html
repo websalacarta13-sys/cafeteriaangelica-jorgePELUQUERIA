@@ -1,0 +1,556 @@
+
+# Escribir el archivo HTML directamente
+with open('/mnt/agents/output/peluqueria_angelica_jorge.html', 'w', encoding='utf-8') as f:
+    f.write("""<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peluqueria Angelica & Jorge | Vallenar, Atacama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --dark: #0f0f1a;
+            --darker: #080812;
+            --card-bg: rgba(255,255,255,0.03);
+            --card-border: rgba(255,255,255,0.08);
+            --white: #ffffff;
+            --light: #e0e0e8;
+            --muted: #8a8a9a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        .gradient-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: linear-gradient(135deg, #0a0a1a 0%, #0f0f2a 50%, #0a0a1a 100%);
+            overflow: hidden;
+        }
+        .gradient-bg::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0,150,255,0.12) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(0,255,150,0.08) 0%, transparent 40%),
+                radial-gradient(circle at 60% 80%, rgba(255,50,80,0.10) 0%, transparent 40%),
+                radial-gradient(circle at 30% 70%, rgba(0,200,255,0.06) 0%, transparent 40%),
+                radial-gradient(circle at 70% 50%, rgba(100,255,100,0.05) 0%, transparent 40%);
+            animation: gradientMove 15s ease-in-out infinite;
+        }
+        @keyframes gradientMove {
+            0%,100% { transform: translate(0,0) rotate(0deg); }
+            25% { transform: translate(2%,2%) rotate(1deg); }
+            50% { transform: translate(-1%,3%) rotate(-1deg); }
+            75% { transform: translate(3%,-2%) rotate(0.5deg); }
+        }
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: orbFloat 20s ease-in-out infinite; }
+        .orb-1 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,150,255,0.3), transparent 70%); top: 10%; left: 10%; animation-delay: 0s; }
+        .orb-2 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(0,255,150,0.25), transparent 70%); top: 40%; right: 5%; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,50,100,0.3), transparent 70%); bottom: 20%; left: 30%; animation-delay: -10s; }
+        .orb-4 { width: 250px; height: 250px; background: radial-gradient(circle, rgba(100,200,255,0.2), transparent 70%); top: 60%; left: 60%; animation-delay: -15s; }
+        @keyframes orbFloat {
+            0%,100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(30px,-40px) scale(1.1); }
+            66% { transform: translate(-20px,30px) scale(0.95); }
+        }
+        .navbar {
+            position: fixed; top: 0; width: 100%; background: rgba(15,15,26,0.85); backdrop-filter: blur(20px); z-index: 1000;
+            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); transition: all 0.4s ease;
+        }
+        .navbar.scrolled { padding: 8px 0; background: rgba(15,15,26,0.95); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-container { max-width: 1300px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
+        .logo {
+            font-family: 'Great Vibes', cursive; font-size: 2.2rem; font-weight: 400;
+            background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            text-decoration: none; letter-spacing: 2px; transition: all 0.3s;
+        }
+        .logo:hover { filter: brightness(1.3); }
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: var(--light); font-weight: 500; transition: all 0.3s; position: relative;
+            font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; letter-spacing: 1px;
+        }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #00b4ff, #00ff88, #ff3366); transition: width 0.4s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: #fff; }
+        .nav-btn {
+            background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); background-size: 200% 200%; animation: gradientShift 3s ease infinite;
+            color: var(--white) !important; padding: 10px 25px; border-radius: 50px; font-weight: 600 !important;
+            transition: all 0.3s !important; font-family: 'Montserrat', sans-serif !important; font-size: 0.9rem !important;
+        }
+        @keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,180,255,0.3); }
+        .nav-btn::after { display: none !important; }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--light); }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding-top: 80px; }
+        .hero-content { max-width: 1300px; margin: 0 auto; padding: 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+        .hero-text h1 { font-family: 'Playfair Display', serif; font-size: 4.5rem; font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+        .hero-text h1 .gradient-text {
+            background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            display: block; font-style: italic; font-weight: 600;
+        }
+        .hero-text .subtitle {
+            font-family: 'Great Vibes', cursive; font-size: 2rem;
+            background: linear-gradient(135deg, #00b4ff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 15px; display: block;
+        }
+        .hero-text p { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: rgba(255,255,255,0.65); margin-bottom: 35px; line-height: 1.7; font-weight: 400; letter-spacing: 0.5px; }
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); background-size: 200% 200%; animation: gradientShift 3s ease infinite;
+            color: var(--white); padding: 16px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px; border: none; font-family: 'Montserrat', sans-serif; letter-spacing: 0.5px;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,180,255,0.4); }
+        .btn-secondary {
+            background: transparent; color: var(--white); padding: 16px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1rem;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px; border: 2px solid rgba(255,255,255,0.2); font-family: 'Montserrat', sans-serif;
+        }
+        .btn-secondary:hover { border-color: #00b4ff; color: #00b4ff; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,180,255,0.15); }
+        .hero-image { position: relative; }
+        .hero-image img { width: 100%; border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.5); transition: transform 0.5s; }
+        .hero-image:hover img { transform: scale(1.02); }
+        .hero-badge {
+            position: absolute; bottom: -20px; left: -20px;
+            background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); background-size: 200% 200%;
+            animation: pulse 2s infinite, gradientShift 3s ease infinite; color: var(--white); padding: 20px 30px;
+            border-radius: 15px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0,180,255,0.3); font-family: 'Montserrat', sans-serif;
+        }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .services { padding: 100px 30px; position: relative; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--white); margin-bottom: 15px; }
+        .section-header h2 .gradient-text { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-style: italic; }
+        .section-header p { color: var(--muted); font-size: 1.15rem; line-height: 1.7; font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; }
+        .services-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.2); transition: all 0.4s; cursor: pointer; backdrop-filter: blur(10px); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,180,255,0.15); border-color: rgba(0,180,255,0.2); }
+        .service-card img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s; }
+        .service-card:hover img { transform: scale(1.1); }
+        .service-info { padding: 25px; }
+        .service-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; color: var(--white); }
+        .service-info p { color: var(--muted); line-height: 1.6; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; }
+        .service-price { display: inline-block; margin-top: 15px; background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; font-size: 1.1rem; font-family: 'Playfair Display', serif; }
+        .app-section { padding: 100px 30px; position: relative; overflow: hidden; }
+        .app-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"1\" fill=\"rgba(0,180,255,0.05)\"/></svg>'); background-size: 50px 50px; }
+        .app-container { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+        .app-phone { display: flex; justify-content: center; position: relative; }
+        .phone-mockup { width: 300px; height: 600px; background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 40px; padding: 15px; box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 3px rgba(0,180,255,0.2); position: relative; animation: phoneFloat 4s ease-in-out infinite; }
+        @keyframes phoneFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-15px) rotate(2deg); } }
+        .phone-screen { width: 100%; height: 100%; background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%); border-radius: 30px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.05); }
+        .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 25px; background: #1a1a2e; border-radius: 0 0 15px 15px; z-index: 10; }
+        .phone-content { padding: 50px 20px 20px; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .phone-logo { font-family: 'Great Vibes', cursive; font-size: 1.5rem; background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px; }
+        .phone-points { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; font-family: 'Playfair Display', serif; }
+        .phone-points-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; font-family: 'Cormorant Garamond', serif; letter-spacing: 1px; }
+        .phone-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 15px; padding: 15px; margin-bottom: 15px; width: 100%; text-align: left; transition: all 0.3s; }
+        .phone-card:hover { border-color: rgba(0,180,255,0.3); background: rgba(0,180,255,0.05); }
+        .phone-card h4 { color: var(--white); font-size: 0.85rem; margin-bottom: 5px; font-family: 'Montserrat', sans-serif; }
+        .phone-card p { color: rgba(255,255,255,0.5); font-size: 0.75rem; font-family: 'Cormorant Garamond', serif; }
+        .phone-nav { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding: 15px; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.05); }
+        .phone-nav-item { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 0.7rem; display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: 'Cormorant Garamond', serif; }
+        .phone-nav-item i { font-size: 1.2rem; background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .app-text h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--white); margin-bottom: 20px; line-height: 1.2; }
+        .app-text h2 .gradient-text { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-style: italic; }
+        .app-text p { color: rgba(255,255,255,0.65); font-size: 1.15rem; line-height: 1.8; margin-bottom: 30px; font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; }
+        .app-features { display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px; }
+        .app-feature { display: flex; align-items: center; gap: 15px; }
+        .app-feature i { width: 50px; height: 50px; background: rgba(0,180,255,0.1); border: 1px solid rgba(0,180,255,0.2); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #00b4ff; font-size: 1.2rem; flex-shrink: 0; transition: all 0.3s; }
+        .app-feature:hover i { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); color: var(--white); border-color: transparent; }
+        .app-feature div h4 { color: var(--white); font-size: 1rem; margin-bottom: 3px; font-family: 'Playfair Display', serif; }
+        .app-feature div p { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin: 0; font-family: 'Cormorant Garamond', serif; }
+        .app-badges { display: flex; gap: 15px; flex-wrap: wrap; }
+        .app-badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; transition: all 0.3s; }
+        .app-badge:hover { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); color: var(--white); border-color: transparent; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,180,255,0.2); }
+        .app-badge i { font-size: 1.5rem; }
+        .app-badge div { text-align: left; }
+        .app-badge div small { display: block; font-size: 0.7rem; opacity: 0.7; font-family: 'Cormorant Garamond', serif; }
+        .app-badge div strong { font-size: 0.95rem; }
+        .gallery { padding: 100px 30px; position: relative; }
+        .gallery-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .gallery-item { position: relative; border-radius: 15px; overflow: hidden; aspect-ratio: 1; cursor: pointer; border: 1px solid rgba(255,255,255,0.05); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.15); }
+        .gallery-item.large { grid-column: span 2; grid-row: span 2; }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: var(--white); transform: translateY(100%); transition: transform 0.3s; }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        .gallery-overlay h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+        .testimonials { padding: 100px 30px; position: relative; }
+        .testimonials-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .testimonial-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); transition: all 0.3s; backdrop-filter: blur(10px); }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,180,255,0.1); border-color: rgba(0,180,255,0.2); }
+        .testimonial-stars { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; font-size: 1.1rem; }
+        .testimonial-text { font-size: 1.05rem; line-height: 1.7; color: var(--light); margin-bottom: 20px; font-style: italic; font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; }
+        .testimonial-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); background-size: 200% 200%; animation: gradientShift 3s ease infinite; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 1.2rem; font-family: 'Playfair Display', serif; }
+        .testimonial-author div h4 { font-size: 1rem; color: var(--white); font-family: 'Playfair Display', serif; }
+        .testimonial-author div p { font-size: 0.85rem; color: var(--muted); font-family: 'Cormorant Garamond', serif; }
+        .location { padding: 100px 30px; position: relative; }
+        .location-container { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .location-info h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--white); margin-bottom: 20px; }
+        .location-info h2 .gradient-text { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-style: italic; }
+        .location-details { display: flex; flex-direction: column; gap: 25px; margin-top: 30px; }
+        .location-item { display: flex; align-items: flex-start; gap: 20px; }
+        .location-item i { width: 50px; height: 50px; background: rgba(0,180,255,0.1); border: 1px solid rgba(0,180,255,0.2); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #00b4ff; font-size: 1.2rem; flex-shrink: 0; transition: all 0.3s; }
+        .location-item:hover i { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); color: var(--white); border-color: transparent; }
+        .location-item div h4 { color: var(--white); font-size: 1.1rem; margin-bottom: 5px; font-family: 'Playfair Display', serif; }
+        .location-item div p { color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.5; font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; }
+        .location-map { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.3); height: 450px; border: 1px solid rgba(255,255,255,0.08); }
+        .location-map iframe { width: 100%; height: 100%; border: none; }
+        .footer { background: rgba(8,8,18,0.95); padding: 60px 30px 30px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-container { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; }
+        .footer-brand h3 { font-family: 'Great Vibes', cursive; font-size: 2.2rem; background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; }
+        .footer-brand p { color: rgba(255,255,255,0.5); line-height: 1.7; font-size: 0.95rem; font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; }
+        .footer-social { display: flex; gap: 15px; margin-top: 20px; }
+        .footer-social a { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none; transition: all 0.3s; }
+        .footer-social a:hover { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); color: var(--white); transform: translateY(-3px); border-color: transparent; box-shadow: 0 10px 20px rgba(0,180,255,0.2); }
+        .footer-column h4 { color: var(--white); font-size: 1.1rem; margin-bottom: 20px; font-weight: 600; font-family: 'Playfair Display', serif; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        .footer-column ul li a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; font-size: 0.95rem; font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; }
+        .footer-column ul li a:hover { background: linear-gradient(135deg, #00b4ff, #00ff88, #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .footer-bottom { max-width: 1300px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: rgba(255,255,255,0.3); font-size: 0.9rem; font-family: 'Cormorant Garamond', serif; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .decorative-line { width: 80px; height: 3px; background: linear-gradient(90deg, #00b4ff, #00ff88, #ff3366); border-radius: 3px; margin: 15px auto; }
+        @media (max-width: 1024px) {
+            .hero-content, .app-container, .location-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 3rem; }
+            .hero-buttons { justify-content: center; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.large { grid-column: span 2; grid-row: span 1; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+            .app-features { align-items: center; }
+            .location-details { align-items: center; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .section-header h2, .app-text h2, .location-info h2 { font-size: 2rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item.large { grid-column: span 1; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .footer-social { justify-content: center; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .phone-mockup { width: 250px; height: 500px; }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00b4ff, #00ff88, #ff3366); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #00ff88, #ff3366, #00b4ff); }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Angelica & Jorge</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#ubicacion">Ubicacion</a></li>
+                <li><a href="#app" class="nav-btn"><i class="fas fa-mobile-alt"></i> Nuestra App</a></li>
+            </ul>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-text fade-in">
+                <span class="subtitle">Bienvenidos a</span>
+                <h1>Donde tu estilo <span class="gradient-text">cobra vida</span></h1>
+                <p>En Peluqueria Angelica & Jorge transformamos tu look con la elegancia y profesionalismo que mereces. Mas de 15 anos de experiencia en Vallenar, Atacama.</p>
+                <div class="hero-buttons">
+                    <a href="tel:+56912345678" class="btn-primary"><i class="fas fa-calendar-check"></i> Reservar Hora</a>
+                    <a href="#servicios" class="btn-secondary"><i class="fas fa-cut"></i> Ver Servicios</a>
+                </div>
+            </div>
+            <div class="hero-image fade-in">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="Peluqueria Angelica & Jorge - Salon elegante">
+                <div class="hero-badge"><i class="fas fa-star"></i> 4.9/5 en Google</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="section-header fade-in">
+            <h2>Nuestros <span class="gradient-text">Servicios</span></h2>
+            <div class="decorative-line"></div>
+            <p>Ofrecemos una amplia gama de servicios de belleza capilar con productos de alta calidad y tecnicas profesionales.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Corte de Cabello">
+                <div class="service-info">
+                    <h3>Corte de Cabello</h3>
+                    <p>Cortes personalizados para mujer, hombre y ninos. Asesoramiento de estilo segun tu tipo de rostro.</p>
+                    <span class="service-price">Desde $8.000 CLP</span>
+                </div>
+            </div>
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&q=80" alt="Coloracion">
+                <div class="service-info">
+                    <h3>Coloracion & Mechas</h3>
+                    <p>Tintes, mechas, balayage, reflejos y tecnicas de coloracion avanzadas con productos premium.</p>
+                    <span class="service-price">Desde $25.000 CLP</span>
+                </div>
+            </div>
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Tratamientos Capilares">
+                <div class="service-info">
+                    <h3>Tratamientos Capilares</h3>
+                    <p>Reparacion, hidratacion profunda, keratina, botox capilar y tratamientos anti-frizz.</p>
+                    <span class="service-price">Desde $18.000 CLP</span>
+                </div>
+            </div>
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=600&q=80" alt="Peinados">
+                <div class="service-info">
+                    <h3>Peinados & Alisados</h3>
+                    <p>Peinados para eventos, alisados permanentes, ondas y estilos para toda ocasion.</p>
+                    <span class="service-price">Desde $15.000 CLP</span>
+                </div>
+            </div>
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Manicura">
+                <div class="service-info">
+                    <h3>Manicura & Pedicura</h3>
+                    <p>Unas esculpidas, gel, acrilico y esmaltado semipermanente con disenos personalizados.</p>
+                    <span class="service-price">Desde $10.000 CLP</span>
+                </div>
+            </div>
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80" alt="Maquillaje">
+                <div class="service-info">
+                    <h3>Maquillaje Profesional</h3>
+                    <p>Maquillaje social, de novia, quinceaneras y eventos especiales con productos de alta gama.</p>
+                    <span class="service-price">Desde $20.000 CLP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="app-section" id="app">
+        <div class="app-container">
+            <div class="app-phone fade-in">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="phone-content">
+                            <div class="phone-logo">A&J Peluqueria</div>
+                            <div class="phone-points">75</div>
+                            <div class="phone-points-label">PUNTOS<br>en tu primera visita</div>
+                            <div class="phone-card"><h4>🎁 ¡Bienvenida Especial!</h4><p>Acumula puntos con cada servicio</p></div>
+                            <div class="phone-card"><h4>📅 Reserva tu hora</h4><p>Agenda desde la app, sin esperas</p></div>
+                            <div class="phone-card"><h4>💇‍♀️ Promos exclusivas</h4><p>Descuentos solo para miembros</p></div>
+                            <div class="phone-nav">
+                                <div class="phone-nav-item"><i class="fas fa-home"></i>Inicio</div>
+                                <div class="phone-nav-item"><i class="fas fa-tag"></i>Ofertas</div>
+                                <div class="phone-nav-item"><i class="fas fa-calendar"></i>Reservar</div>
+                                <div class="phone-nav-item"><i class="fas fa-gift"></i>Premios</div>
+                                <div class="phone-nav-item"><i class="fas fa-ellipsis-h"></i>Mas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="app-text fade-in">
+                <h2>Descarga nuestra <span class="gradient-text">App</span> y disfruta de ventajas exclusivas</h2>
+                <p>Con la App de Angelica & Jorge Peluqueria, reserva tu hora, acumula puntos y accede a promociones exclusivas. ¡Todo desde tu celular!</p>
+                <div class="app-features">
+                    <div class="app-feature"><i class="fas fa-calendar-check"></i><div><h4>Reserva Rapida</h4><p>Agenda tu cita en segundos, elige tu servicio y profesional</p></div></div>
+                    <div class="app-feature"><i class="fas fa-gift"></i><div><h4>Programa de Puntos</h4><p>Acumula puntos y canjealos por descuentos y servicios gratis</p></div></div>
+                    <div class="app-feature"><i class="fas fa-bell"></i><div><h4>Notificaciones</h4><p>Recibe recordatorios de tu cita y promociones especiales</p></div></div>
+                    <div class="app-feature"><i class="fas fa-percent"></i><div><h4>Ofertas Exclusivas</h4><p>Descuentos especiales solo disponibles en la app</p></div></div>
+                </div>
+                <div class="app-badges">
+                    <a href="#" class="app-badge"><i class="fab fa-apple"></i><div><small>Descargar en</small><strong>App Store</strong></div></a>
+                    <a href="#" class="app-badge"><i class="fab fa-google-play"></i><div><small>Descargar en</small><strong>Google Play</strong></div></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+        <div class="section-header fade-in">
+            <h2>Nuestra <span class="gradient-text">Galeria</span></h2>
+            <div class="decorative-line"></div>
+            <p>Descubre el ambiente elegante y profesional de nuestro salon en Vallenar.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large fade-in">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="Interior del Salon">
+                <div class="gallery-overlay"><h4>Nuestro Salon Principal</h4></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80" alt="Coloracion">
+                <div class="gallery-overlay"><h4>Coloracion Profesional</h4></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Corte">
+                <div class="gallery-overlay"><h4>Cortes de Tendencia</h4></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Tratamiento">
+                <div class="gallery-overlay"><h4>Tratamientos Capilares</h4></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Manicura">
+                <div class="gallery-overlay"><h4>Manicura & Pedicura</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="opiniones">
+        <div class="section-header fade-in">
+            <h2>Lo que dicen nuestros <span class="gradient-text">clientes</span></h2>
+            <div class="decorative-line"></div>
+            <p>Opiniones reales de quienes ya confiaron en nosotros para su transformacion.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-text">"El mejor salon de Vallenar sin duda. Angelica es una artista con el cabello. Mi coloracion quedo perfecta y el ambiente del lugar es super elegante. ¡Totalmente recomendado!"</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">CM</div><div><h4>Camila Morales</h4><p>Cliente desde 2019</p></div></div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-text">"Jorge es un profesional excepcional. Siempre me atiende con mucha paciencia y el resultado es impecable. El salon tiene un ambiente muy acogedor y moderno."</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">RF</div><div><h4>Rodrigo Fuentes</h4><p>Cliente desde 2020</p></div></div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p class="testimonial-text">"Lleve a mi hija para su quinceanera y quedo hermosa. El maquillaje y peinado fueron espectaculares. Muy buena atencion y precios justos para la calidad que ofrecen."</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">PA</div><div><h4>Patricia Araya</h4><p>Cliente desde 2021</p></div></div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-text">"Excelente servicio de manicura. Las chicas son muy detallistas y usan productos de primera calidad. El salon es muy limpio y el ambiente es relajante. Volere siempre."</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">DV</div><div><h4>Daniela Vega</h4><p>Cliente desde 2022</p></div></div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-text">"Desde que descubri esta peluqueria no voy a ningun otro lugar. El trato es personalizado y siempre salgo satisfecho. La app para reservar es muy practica."</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">MC</div><div><h4>Marco Contreras</h4><p>Cliente desde 2020</p></div></div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-text">"Hice mi tratamiento de keratina y el resultado fue increible. Mi cabello quedo suave y brillante. El personal es muy amable y profesional. 100% recomendable."</p>
+                <div class="testimonial-author"><div class="testimonial-avatar">FS</div><div><h4>Fernanda Soto</h4><p>Cliente desde 2023</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="ubicacion">
+        <div class="location-container">
+            <div class="location-info fade-in">
+                <h2>Encuentranos en <span class="gradient-text">Vallenar</span></h2>
+                <p style="color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 20px; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; letter-spacing: 0.5px;">Visitenos en nuestro salon ubicado en el corazon de Vallenar. Te esperamos con los brazos abiertos.</p>
+                <div class="location-details">
+                    <div class="location-item"><i class="fas fa-map-marker-alt"></i><div><h4>Direccion</h4><p>JJ Vallejos 680, Vallenar<br>Region de Atacama, Chile</p></div></div>
+                    <div class="location-item"><i class="fas fa-clock"></i><div><h4>Horario de Atencion</h4><p>Lunes a Sabado: 9:00 - 19:00 hrs<br>Domingo: Cerrado</p></div></div>
+                    <div class="location-item"><i class="fas fa-phone"></i><div><h4>Telefono</h4><p>+56 9 1234 5678<br>Reservas por WhatsApp</p></div></div>
+                    <div class="location-item"><i class="fab fa-whatsapp"></i><div><h4>WhatsApp</h4><p>+56 9 1234 5678<br>Responde en minutos</p></div></div>
+                </div>
+            </div>
+            <div class="location-map fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3468.5!2d-70.7583!3d-28.5758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96901f1c9e7e5c4b%3A0x5e5e5e5e5e5e5e5e!2sJJ%20Vallejos%20680%2C%20Vallenar%2C%20Atacama!5e0!3m2!1ses!2scl!4v1700000000000!5m2!1ses!2scl" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Angelica & Jorge</h3>
+                <p>Peluqueria profesional en Vallenar, Atacama. Mas de 15 anos transformando looks con pasion y dedicacion. Tu belleza es nuestra inspiracion.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="#">Corte de Cabello</a></li>
+                    <li><a href="#">Coloracion</a></li>
+                    <li><a href="#">Tratamientos</a></li>
+                    <li><a href="#">Manicura</a></li>
+                    <li><a href="#">Maquillaje</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#galeria">Galeria</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#app">Nuestra App</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="#">JJ Vallejos 680, Vallenar</a></li>
+                    <li><a href="tel:+56912345678">+56 9 1234 5678</a></li>
+                    <li><a href="mailto:contacto@angelicajorge.cl">contacto@angelicajorge.cl</a></li>
+                    <li><a href="#">Lun - Sab: 9:00 - 19:00</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Peluqueria Angelica & Jorge. Todos los derechos reservados. | Vallenar, Atacama, Chile</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+        document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute'; navLinks.style.top = '100%'; navLinks.style.left = '0';
+            navLinks.style.right = '0'; navLinks.style.flexDirection = 'column'; navLinks.style.background = 'white';
+            navLinks.style.padding = '20px'; navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        });
+    </script>
+</body>
+</html>""")
+
+import os
+file_size = os.path.getsize('/mnt/agents/output/peluqueria_angelica_jorge.html')
+print(f"Archivo guardado exitosamente: /mnt/agents/output/peluqueria_angelica_jorge.html")
+print(f"Tamano: {file_size} bytes")
